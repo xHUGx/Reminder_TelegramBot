@@ -13,7 +13,6 @@ import (
 	"github.com/go-telegram/bot"
 )
 
-// Send any text message to the bot after the bot has been started
 func main() {
 
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)

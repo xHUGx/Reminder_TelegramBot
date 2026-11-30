@@ -39,8 +39,8 @@ func (h *ReminderHandler) SetBot(b *bot.Bot) {
 	h.bot = b
 }
 
+// RegisterCommands commands
 func (h *ReminderHandler) RegisterCommands(b *bot.Bot) {
-	//RegisterCommands commands
 	b.RegisterHandler(bot.HandlerTypeMessageText, "/remind", bot.MatchTypePrefix, h.HandleNewRemind)
 	b.RegisterHandler(bot.HandlerTypeMessageText, "/list", bot.MatchTypePrefix, h.HandleGetList)
 	b.RegisterHandler(bot.HandlerTypeMessageText, "/delete", bot.MatchTypePrefix, h.HandleDelete)

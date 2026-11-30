@@ -8,9 +8,8 @@ import (
 type ReminderStatus string
 
 const (
-	StatusPending   ReminderStatus = "pending"
-	StatusSent      ReminderStatus = "sent"
-	StatusCancelled ReminderStatus = "cancelled"
+	StatusPending ReminderStatus = "pending"
+	StatusSent    ReminderStatus = "sent"
 )
 
 type Reminder struct {
@@ -23,8 +22,6 @@ type Reminder struct {
 
 var (
 	ErrNotFound       = errors.New("reminder not found")
-	ErrEmpty          = errors.New("reminder list is empty")
 	ErrNullText       = errors.New("reminder list is null")
 	ErrReminderAtPast = errors.New("reminder at past")
-	ErrAlreadyExists  = errors.New("reminder already exists")
 )
