@@ -20,8 +20,10 @@ func main() {
 	defer cancel()
 
 	//Initialization of Database
-	dsn := "postgres://reminder_user:reminder_password@localhost:5432/reminder_db?sslmode=disable"
-	//dsn = os.Getenv("DATABASE_URL")
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		log.Fatal("переменная окружения DATABASE_URL не задана")
+	}
 	pool, err := repository.NewPostgresPool(ctx, dsn)
 	if err != nil {
 		log.Fatal(err)
@@ -39,8 +41,11 @@ func main() {
 	opts := []bot.Option{
 		bot.WithDefaultHandler(reminderHandler.HandleDefault),
 	}
-
-	b, err := bot.New(os.Getenv("TELEGRAM_BOT_TOKEN"), opts...)
+	token := os.Getenv("TELEGRAM_BOT_TOKEN")
+	if token == "" {
+		log.Fatal("переменная окружения TELEGRAM_BOT_TOKEN не задана")
+	}
+	b, err := bot.New(token, opts...)
 	if nil != err {
 		log.Fatalf("ошибка запуска бота: %v", err)
 	}

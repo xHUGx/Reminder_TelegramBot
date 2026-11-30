@@ -16,5 +16,17 @@ services:
       timeout: 5s
       retries: 5
 
+  bot:
+    build: .
+    container_name: reminder_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
 volumes:
   reminder_pg_data:
+

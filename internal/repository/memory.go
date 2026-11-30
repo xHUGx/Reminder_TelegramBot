@@ -4,6 +4,7 @@ import (
 	"Reminder_TelegramBot/internal/domain"
 	"context"
 	"sync"
+	"time"
 )
 
 type InMemoryReminderRepo struct {
@@ -81,4 +82,18 @@ func (r *InMemoryReminderRepo) MarkAsSent(ctx context.Context, id int64) error {
 	reminder.Status = domain.StatusSent
 
 	return nil
+}
+
+func (r *InMemoryReminderRepo) DeleteOldSent(ctx context.Context, cutoff time.Time) (int64, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	amountDeleted := 0
+	for _, reminder := range r.reminders {
+		if reminder.Status == domain.StatusSent || reminder.Time.Before(cutoff) {
+			delete(r.reminders, reminder.ID)
+			amountDeleted++
+		}
+	}
+	return int64(amountDeleted), nil
 }

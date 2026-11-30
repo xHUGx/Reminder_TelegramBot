@@ -9,6 +9,9 @@ import (
 type Notifier interface {
 	SendNotification(ctx context.Context, chatId int64, message string) error
 }
+
+const autoDeleteTimer = 1 * time.Hour
+
 type ReminderScheduler struct {
 	repo     ReminderRepository
 	notifier Notifier
@@ -27,6 +30,9 @@ func (s *ReminderScheduler) Start(ctx context.Context) {
 	ticker := time.NewTicker(s.interval)
 	defer ticker.Stop()
 
+	cleanupTicker := time.NewTicker(autoDeleteTimer)
+	defer cleanupTicker.Stop()
+
 	for {
 		select {
 		case <-ctx.Done():
@@ -34,8 +40,13 @@ func (s *ReminderScheduler) Start(ctx context.Context) {
 			return
 		case <-ticker.C:
 			s.checkAndSend(ctx)
-
+		case <-cleanupTicker.C:
+			cutoff := time.Now().Add(-24 * time.Hour)
+			if _, err := s.repo.DeleteOldSent(ctx, cutoff); err != nil {
+				log.Printf("Ошибка очистки старых напоминаний: %v", err)
+			}
 		}
+
 	}
 }
 

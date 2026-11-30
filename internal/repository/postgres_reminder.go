@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -123,4 +124,21 @@ func (r *PostgresReminderRepo) MarkAsSent(ctx context.Context, id int64) error {
 		return domain.ErrNotFound
 	}
 	return nil
+}
+
+func (r *PostgresReminderRepo) DeleteOldSent(ctx context.Context, cutoff time.Time) (int64, error) {
+	query := `
+			DELETE FROM reminders 
+			WHERE status = $1
+				AND notify_at<$2;`
+
+	cmdTag, err := r.pool.Exec(ctx, query, domain.StatusSent, cutoff)
+	if err != nil {
+		return 0, fmt.Errorf("error on deleting reminder : %w", err)
+	}
+	if cmdTag.RowsAffected() == 0 {
+		return 0, domain.ErrNotFound
+	}
+	return cmdTag.RowsAffected(), nil
+
 }

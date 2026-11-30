@@ -14,6 +14,7 @@ type ReminderRepository interface {
 	GetByID(ctx context.Context, id int64) (domain.Reminder, error)
 	GetPending(ctx context.Context) ([]domain.Reminder, error)
 	MarkAsSent(ctx context.Context, id int64) error
+	DeleteOldSent(ctx context.Context, cutoff time.Time) (int64, error)
 }
 
 type ReminderService struct {
