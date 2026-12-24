@@ -43,7 +43,7 @@ flowchart LR
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone [https://github.com/xHUGx/Reminder_TelegramBot.git](https://github.com/xHUGx/Reminder_TelegramBot.git)
+   git clone https://github.com/xHUGx/Reminder_TelegramBot.git
    cd Reminder_TelegramBot
    ```
 
@@ -89,4 +89,4 @@ docker-compose.yml    # Оркестрация бота и PostgreSQL
 ## Roadmap
 
 - Голосовой ввод напоминаний (распознавание речи в текст и парсинг даты/времени).
-- Покрытие бизнес-логики и планировщика юнит-тестами (`go test -race`).
+- Расширение функционала напоминаний 
